@@ -169,15 +169,15 @@ W przełącznikach **pracujących tylko w warstwie 2** do komunikacji między VL
           {
             icon: '🖥️', label: 'PC1', sublabel: 'Gig1/0/1 · VLAN 10',
             fields: [
-              { key: 'pc1_ip', label: 'adres IP', placeholder: () => `10.1.10.10/24`, type: 'address', shared: 'pca_ip' },
-              { key: 'pc1_gw', label: 'brama', placeholder: () => `10.1.10.1`, type: 'address', shared: 'pcb_ip' },
+              { key: 'pc1_ip', label: 'adres IP', placeholder: () => `172.1.10.10/24`, type: 'address', shared: 'pca_ip' },
+              { key: 'pc1_gw', label: 'brama', placeholder: () => `172.1.10.1`, type: 'address', shared: 'pcb_ip' },
             ],
           },
           {
             icon: '🖥️', label: 'PC2', sublabel: 'Gig1/0/3 · VLAN 20',
             fields: [
-              { key: 'pc2_ip', label: 'adres IP', placeholder: () => `10.1.20.10/24`, type: 'address' },
-              { key: 'pc2_gw', label: 'brama', placeholder: () => `10.1.20.1`, type: 'address' },
+              { key: 'pc2_ip', label: 'adres IP', placeholder: () => `172.1.20.10/24`, type: 'address' },
+              { key: 'pc2_gw', label: 'brama', placeholder: () => `172.1.20.1`, type: 'address' },
             ],
           },
         ],
@@ -185,8 +185,8 @@ W przełącznikach **pracujących tylko w warstwie 2** do komunikacji między VL
       {
         node: { icon: '🔀', label: 'SW-X'},
         fields: [
-          { key: 'svi10', label: 'SVI VLAN 10', placeholder: () => `10.1.10.1/24`, type: 'address' },
-          { key: 'svi20', label: 'SVI VLAN 20', placeholder: () => `10.1.20.1/24`, type: 'address' },
+          { key: 'svi10', label: 'SVI VLAN 10', placeholder: () => `172.1.10.1/24`, type: 'address' },
+          { key: 'svi20', label: 'SVI VLAN 20', placeholder: () => `172.1.20.1/24`, type: 'address' },
         ],
       },
     ],
@@ -197,8 +197,8 @@ W przełącznikach **pracujących tylko w warstwie 2** do komunikacji między VL
 
 | Host | Port | VLAN | Adres IP | Maska | Brama domyślna |
 |---|---|---|---|---|---|
-| PC1 | Gig1/0/1 | 10 | 10.1.10.10 | 255.255.255.0 | 10.1.10.1 |
-| PC2 | Gig1/0/3 | 20 | 10.1.20.10 | 255.255.255.0 | 10.1.20.1 |
+| PC1 | Gig1/0/1 | 10 | 172.1.10.10 | 255.255.255.0 | 172.1.10.1 |
+| PC2 | Gig1/0/3 | 20 | 172.1.20.10 | 255.255.255.0 | 172.1.20.1 |
 
 Sprawdź na każdym komputerze poleceniem `ipconfig`, czy adres i brama są ustawione poprawnie.
 </Step>
@@ -235,14 +235,14 @@ Na **SW-X** utwórz SVI dla obu VLAN-ów i włącz routing:
 # Adres SVI dla VLAN 10 — brama dla hostów z VLAN 10
 
 Switch(config)# interface vlan 10
-Switch(config-if)# ip address 10.1.10.1 255.255.255.0
+Switch(config-if)# ip address 172.1.10.1 255.255.255.0
 Switch(config-if)# no shutdown
 Switch(config-if)# exit
 
 # Adres SVI dla VLAN 20 — brama dla hostów z VLAN 20
 
 Switch(config)# interface vlan 20
-Switch(config-if)# ip address 10.1.20.1 255.255.255.0
+Switch(config-if)# ip address 172.1.20.1 255.255.255.0
 Switch(config-if)# no shutdown
 Switch(config-if)# exit
 
@@ -274,7 +274,7 @@ Następnie sprawdź tablicę routingu:
 show ip route
 ```
 
-Obie sieci, `10.1.10.0/24` i `10.1.20.0/24`, powinny być widoczne jako bezpośrednio podłączone (`C`). Jeśli polecenie nie pokazuje tras albo informuje o braku routingu — brakuje `ip routing`.
+Obie sieci, `172.1.10.0/24` i `172.1.20.0/24`, powinny być widoczne jako bezpośrednio podłączone (`C`). Jeśli polecenie nie pokazuje tras albo informuje o braku routingu — brakuje `ip routing`.
 
 <ScreenshotPaste label="Zrzut ekranu: show ip interface brief" />
 <ScreenshotPaste label="Zrzut ekranu: show ip route" />
@@ -303,7 +303,7 @@ Wykonaj kolejno pingi z PC1 i zapisz wyniki w Tabeli 2. W wierszu 4 przepnij PC1
   allowRemoveRows={false}
 />
 
-Na koniec wykonaj z PC1 `tracert 10.1.20.10`. Pakiet powinien przejść przez jeden skok — bramę `10.1.10.1`, czyli SVI na przełączniku.
+Na koniec wykonaj z PC1 `tracert 172.1.20.10`. Pakiet powinien przejść przez jeden skok — bramę `172.1.10.1`, czyli SVI na przełączniku.
 
 <ScreenshotPaste label="Zrzut ekranu: tracert z PC1 do PC2" />
 
