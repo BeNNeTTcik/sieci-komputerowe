@@ -214,7 +214,7 @@ Switch(config)# vlan 20
 Switch(config-vlan)# name Pracownicy
 Switch(config-vlan)# exit
 
-Switch(config)# Gig1/0 range GigabiteEthernet 1/0/1 - 2
+Switch(config)# interface range GigabiteEthernet 1/0/1 - 2
 Switch(config-if-range)# switchport mode access
 Switch(config-if-range)# switchport access vlan 10
 Switch(config-if-range)# exit
