@@ -210,91 +210,96 @@ initialRows={[
 </StepByStep>
 
 <StepByStep>
-<Step title="Rozszerzenie RIP na sąsiednie grupy">
-Ustal z sąsiednimi grupami numerację i wypełnij poniższą Tabelę 3:
+<Step title="Przebudowa topologii - switch jako punkt centralny">
 
-<EditableTable
-title="Tab. 3 Sieci między grupami — uzgodnij z sąsiadami"
-storageKey="rip"
-allowAddRows={false}
-allowRemoveRows={false}
-columns={[
-{ key: 'opis', label: 'Połączenie', readOnly: true },
-{ key: 'siec', label: 'CIDR' },
-]}
-initialRows={[
-{
-opis: 'R1 ↔ R1 sąsiada „w górę" (172.16.<g1><g2>.0/24)',
-siec: '',
-deriveShared: { siec: { netclassNetwork: 'r1_gora_class', ip: 'r1_gora_ip', mask: 'r1_gora_mask', network: 'r1_gora_siec', wildcard: 'r1_gora_wild' } },
-},
-{
-opis: 'R1 ↔ R1 sąsiada „w dół" (172.16.<g2><g1>.0/24)',
-siec: '',
-deriveShared: { siec: { netclassNetwork: 'r1_dol_class', ip: 'r1_dol_ip', mask: 'r1_dol_mask', network: 'r1_dol_siec', wildcard: 'r1_dol_wild' } },
-},
-{
-opis: 'R2 ↔ R2 sąsiada „w górę" (172.17.<g1><g2>.0/24)',
-siec: '',
-deriveShared: { siec: { netclassNetwork: 'r2_gora_class', ip: 'r2_gora_ip', mask: 'r2_gora_mask', network: 'r2_gora_siec', wildcard: 'r2_gora_wild' } },
-},
-{
-opis: 'R2 ↔ R2 sąsiada „w dół" (172.17.<g2><g1>.0/24)',
-siec: '',
-deriveShared: { siec: { netclassNetwork: 'r2_dol_class', ip: 'r2_dol_ip', mask: 'r2_dol_mask', network: 'r2_dol_siec', wildcard: 'r2_dol_wild' } },
-},
-]}
-/>
+W tej fazie łączymy routery **wszystkich grup** w jedną sieć. **Każdy router (R1 i R2 każdej grupy) wpinamy jednym interfejsem do wspólnego switcha SW1**.
 
-Wszystkie sieci pierścienia R1 leżą w `172.16.0.0/16`, a wszystkie sieci pierścienia R2 w `172.17.0.0/16` — to się jeszcze przyda w kroku uruchamiania RIP.
-</Step>
-
-<Step title="Konfiguracja interfesjów">
+1. Odłącz patchkord bezpośredniego łącza **R1↔R2**.
+2. Wyłącz na nim adres i usuń ten odcinek z RIP:
 
 <CodeBlock lines={[
-'R1-X(config)# interface GigabitEthernet0/0/3',
-<>R1-X(config-if)# ip address <SharedValue shared="r1_gora_ip" fallback="-" /> <SharedValue shared="r1_gora_mask" fallback="-" /></>,
-'R1-X(config-if)# no shutdown',
+'R1-X(config)# interface GigabitEthernet0/0/1',
+'R1-X(config-if)# shutdown',
 'R1-X(config-if)# exit',
-'R1-X(config)# interface GigabitEthernet0/0/4',
-<>R1-X(config-if)# ip address <SharedValue shared="r1_dol_ip" fallback="-" /> <SharedValue shared="r1_dol_mask" fallback="-" /></>,
-'R1-X(config-if)# no shutdown',
-'R1-X(config-if)# exit',
+'R1-X(config)# router rip',
+<>R1-X(config-router)# no network <SharedValue shared="r1-r2_net" fallback="sieć R1-R2 z Fazy I" /></>,
+'R1-X(config-router)# exit',
 ]} />
+
+Powtórz na R2. Od tej chwili R1 i R2 tej samej grupy „widzą się" już **tylko przez switch**, a nie bezpośrednim kablem.
 </Step>
 
-<Step title="Konfiguracja interfejsów RIP">
+<Step title="Adresacja wspólnego segmentu na switchu">
 
-Przykładowe adresacje `172.16.0.0`, `172.17.0.0` to **cztery osobne sieci klasowe** (klasa B) — RIP wymaga więc osobnego `network` dla każdego kierunku.
+Wszystkie routery leżą teraz w **jednej wspólnej podsieci** `172.16.0.0/24` (segment switcha). Każdy router dostaje w niej unikalny adres: R1 grupy X → `172.16.0.X/24`, R2 grupy X → `172.16.0.(100+X)/24`.
+
+<TopologyBuilder
+title="Wspólny segment na switchu - uplink Twoich routerów Gi0/0/1"
+storageKey="rip-switch-segment"
+xShared="grupa_x"
+topology={{
+    vlan: { show: false },
+    groups: [
+      { node: { icon: '🌐', label: 'R1' }, fields: [
+        { key: 'r1_sw', label: 'uplink do switcha - Gi0/0/1', placeholder: (x) => `172.16.0.${x}/24`, type: 'cidr', expectedPrefix: 24, deriveShared: { ip: 'r1-sw_ip', mask: 'r1-sw_mask', network: 'r1-sw_net', wildcard: 'r1-sw_wild' } },
+      ]},
+      { node: { icon: '🔀', label: 'SW (wspólny switch)' }, fields: [] },
+      { node: { icon: '🌐', label: 'R2' }, fields: [
+        { key: 'r2_sw', label: 'uplink do switcha - Gi0/0/1', placeholder: (x) => `172.16.0.${Number(x) + 100}/24`, type: 'cidr', expectedPrefix: 24, deriveShared: { ip: 'r2-sw_ip', mask: 'r2-sw_mask', network: 'r2-sw_net', wildcard: 'r2-sw_wild' } },
+      ]},
+    ],
+  }}
+/>
+</Step>
+
+<Step title="Konfiguracja uplinku i RIP na wspólnym segmencie">
+
+Zaadresuj interfejs do switcha i dodaj go do RIP. Sieci lokalne (K oraz Loopback) są już ogłaszane w RIP z Fazy I, więc teraz dochodzi tylko wspólny segment. **RIP nie używa maski wildcard** — w poleceniu `network` podajemy sam adres sieci.
 
 Na R1:
 
 <CodeBlock lines={[
+'R1-X(config)# interface GigabitEthernet0/0/1',
+<>R1-X(config-if)# ip address <SharedValue shared="r1-sw_ip" fallback="adres R1 na switchu" /> <SharedValue shared="r1-sw_mask" fallback="maska /24" /></>,
+'R1-X(config-if)# no shutdown',
+'R1-X(config-if)# exit',
 'R1-X(config)# router rip',
-<>R1-X(config-router)# network <SharedValue shared="r1_gora_class" fallback="adres do góry" /></>,
+<>R1-X(config-router)# network <SharedValue shared="r1-sw_net" fallback="172.16.0.0" /></>,
 'R1-X(config-router)# exit',
 ]} />
 
-Analogicznie na R2:
+Na R2 (adres `172.16.0.(100+X)`):
 
-Jeśli sąsiedztwo się nie nawiązuje, sprawdź, czy interfejs faktycznie ma adres z odpowiedniej sieci `172.1x.g1.g2.0/24` uzgodnionej w tabeli wyżej, oraz czy sąsiad ma również `version 2`.
+<CodeBlock lines={[
+'R2-X(config)# interface GigabitEthernet0/0/1',
+<>R2-X(config-if)# ip address <SharedValue shared="r2-sw_ip" fallback="adres R2 na switchu" /> <SharedValue shared="r2-sw_mask" fallback="maska /24" /></>,
+'R2-X(config-if)# no shutdown',
+'R2-X(config-if)# exit',
+'R2-X(config)# router rip',
+<>R2-X(config-router)# network <SharedValue shared="r2-sw_net" fallback="172.16.0.0" /></>,
+'R2-X(config-router)# exit',
+]} />
 
+:::note
+`version 2` i `no auto-summary` ustawiłeś już w Fazie I — dotyczą całego procesu RIP, więc nie trzeba ich powtarzać. Dzięki `no auto-summary` sieci z różnych klas (np. lokalne `192.168.x.0/24` i wspólny segment `172.16.0.0/24`) rozgłaszają się poprawnie.
+:::
 </Step>
 
 <Step title="Weryfikacja końcowa i wnioski">
-Weryfikacja całej topologii końcowej. Skorzystaj z poniższych komend, aby sprawdzić czy konfiguracja została przeprowadzona prawidłowo:
+Zweryfikuj całą topologię. Skorzystaj z poniższych komend:
 
-- `show ip protocols` — widoczni sąsiedzi ze wszystkich stron (R2 oraz sąsiednie grupy) w sekcji „Routing Information Sources”
+- `show ip protocols` - w sekcji „Routing Information Sources" widoczni sąsiedzi ze wszystkich stron (R2 Twojej grupy oraz routery pozostałych grup)
   <ScreenshotPaste label="Zrzut ekranu: show ip protocols" />
 
-- `show ip route` — sieci Loopback wszystkich grup widoczne w tablicy
+- `show ip route` - sieci Loopback i sieci komputerów wszystkich grup widoczne w tablicy (metryka RIP = liczba przeskoków)
   <ScreenshotPaste label="Zrzut ekranu: show ip route" />
 
-- `ping` do Loopback dowolnej innej grupy w pierścieniu
+- `ping` do Loopback dowolnej innej grupy
   <ScreenshotPaste label="Zrzut ekranu: ping" />
 
 </Step>
 </StepByStep>
+
 
 :::danger Przywracanie domyślnej konfiguracji
 **ZAWSZE** po zakończonej pracy pozostaw stanowisko z domyślnymi ustawieniami.
