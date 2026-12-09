@@ -69,7 +69,7 @@ Router przygotowany do pracy ma ustawioną **nazwę** (hostname), która pojawia
 W ćwiczeniu dwie sieci lokalne — A i B — zostaną połączone przez dwa routery. Routery mają wgraną konfigurację startową: nazwę, baner, interfejs w stronę komputera oraz dostęp przez SSH. Interfejs łączący routery jest wyłączony i nieskonfigurowany. Topologię przedstawiono na Rysunku 1.
 </div>
 
-![Rys1](/img/temp/topologia.svg)
+![Rys1](/img/temp/topologia.png)
 <div className="text-center">
 Rys. 1 Topologia sieci w ćwiczeniu [^claude]
 </div>
