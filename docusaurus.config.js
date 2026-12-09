@@ -69,36 +69,66 @@ const config = {
         sidebarPath: './sidebars-po-win-linux.js',
       },
     ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'network-simulator',
+        path: 'network-simulator',
+        routeBasePath: 'network-simulator',
+        sidebarPath: './sidebars-network-simulator.js',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'temp',
+        path: 'docs-temp',
+        routeBasePath: 'docs-temp',
+        sidebarPath: './sidebars-temp.js',
+      },
+    ]
   ],
 
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       navbar: {
-        title: 'Moje kursy',
+        title: 'Laborki',
         items: [
           { type: 'docSidebar', docsPluginId: 'sieci', sidebarId: 'cwiczeniaSidebar', label: 'Sieci komputerowe', position: 'left' },
           { type: 'docSidebar', docsPluginId: 'administrowanie-sieciami', sidebarId: 'administrowanie-sieciamiSidebar', label: 'Administrowanie sieciami', position: 'left' },
           { type: 'docSidebar', docsPluginId: 'bezpieczenstwo-sieci', sidebarId: 'bezpieczenstwo-sieciSidebar', label: 'Testowanie bezpieczeństwa sieci TCP/IP', position: 'left' },
           { type: 'docSidebar', docsPluginId: 'sys-win-linux', sidebarId: 'sys-win-linuxSidebar', label: 'Utwardzanie systemu Windows i Linux', position: 'left' },
+          { type: 'docSidebar', docsPluginId: 'network-simulator', sidebarId: 'network-simulatorSidebar', label: 'Symulator sieciowy', position: 'left' },
+          { type: 'docSidebar', docsPluginId: 'temp', sidebarId: 'tempSidebar', label: 'Zadania tymczasowe', position: 'left' },
         ],
       },
       footer: {
-        style: 'dark',
-        links: [
-          {
-            title: 'Kursy',
-            items: [
-              { label: 'Strona główna', to: '/' },
-              { label: 'Sieci komputerowe', to: '/sieci/intro' },
-              { label: 'Administrowanie sieciami', to: '/administrowanie-sieciami/intro' },
-              { label: 'Testowanie bezpieczeństwa sieci TCP/IP', to: '/bezpieczenstwo-sieci/intro' },
-              { label: 'Utwardzanie systemu Windows i Linux', to: '/utwardzanie-systemu-windows-i-linux/intro' },
-            ],
-          },
-        ],
-        copyright: `© ${new Date().getFullYear()} Mateusz Dampc. Materiały własne — wszystkie prawa zastrzeżone. Cytowane źródła zewnętrzne pozostają własnością ich autorów (patrz bibliografia przy każdym ćwiczeniu).`,
-      },
+  style: 'dark',
+  links: [
+    {
+      title: 'Sieci',
+      items: [
+        { label: 'Sieci komputerowe', to: '/sieci/intro' },
+        { label: 'Administrowanie sieciami', to: '/administrowanie-sieciami/intro' },
+      ],
+    },
+    {
+      title: 'Bezpieczeństwo',
+      items: [
+        { label: 'Testowanie bezpieczeństwa sieci TCP/IP', to: '/bezpieczenstwo-sieci/intro' },
+        { label: 'Utwardzanie systemu Windows i Linux', to: '/utwardzanie-systemu-windows-i-linux/intro' },
+      ],
+    },
+    {
+      title: 'Narzędzia',
+      items: [
+        { label: 'Symulator sieciowy', to: '/network-simulator/intro' },
+      ],
+    },
+  ],
+  copyright: `© ${new Date().getFullYear()} Mateusz Dampc. Materiały własne — wszystkie prawa zastrzeżone. Cytowane źródła zewnętrzne pozostają własnością ich autorów (patrz bibliografia przy każdym ćwiczeniu).`,
+},
       prism: {
         additionalLanguages: ['bash', 'diff', 'json'],
       },
