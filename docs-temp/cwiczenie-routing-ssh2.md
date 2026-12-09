@@ -1,6 +1,6 @@
 ---
-sidebar_position: 2
-title: "Ćwiczenie 2: Routing statyczny i zdalny dostęp do routera przez SSH"
+sidebar_position: 1
+title: "Ćwiczenie EXTRA: Routing statyczny i zdalny dostęp do routera przez SSH"
 ---
 
 <!--- import bibliotek -->
@@ -11,8 +11,9 @@ import SharedValue from '@site/src/components/SharedValue';
 import CodeBlock from '@site/src/components/CodeBlock';
 import Step from '@site/src/components/Step';
 import StepByStep from '@site/src/components/StepByStep';
+import ScreenshotPaste from '@site/src/components/ScreenshotPaste';
 
-# Ćwiczenie 2: Routing statyczny i zdalny dostęp do routera przez SSH
+# Ćwiczenie EXTRA: Routing statyczny i zdalny dostęp do routera przez SSH
 
 ## I. Wprowadzenie
 
@@ -70,18 +71,18 @@ Rys. 1 Topologia sieci w ćwiczeniu [^claude]
 ### Organizacja pracy
 
 <div className="justify">
-Klasa pracuje w dwóch grupach. **Grupa A** konfiguruje komputer PC1 i router R1, **grupa B** — komputer PC2 i router R2. Łącze między routerami (sieć 172.16.1.0/30) grupy konfigurują wspólnie — przed rozpoczęciem należy ustalić, która grupa używa adresu `.1`, a która `.2`.
+Pracujecie w parach **Sieć A** konfiguruje komputer PC1 i router R1, **Sieć B** komputer PC2 i router R2. Łącze między routerami (sieć 172.16.1.0/30) konfigurujecie wspólnie, ale przed rozpoczęciem należy ustalić, która sieć używa adresu `.1`, a która `.2`.
 </div>
 
 Pliki konfiguracyjne do pobrania:
 
-- grupa A — [R1.cfg](/files/R1.cfg),
-- grupa B — [R2.cfg](/files/R2.cfg).
+- sieć A - [R1.cfg](/files/R1.cfg),
+- sieć B - [R2.cfg](/files/R2.cfg).
 
 ### Tabela adresacji
 
 <div className="justify">
-Uzupełnij puste pola przed rozpoczęciem konfiguracji. Wpisane wartości zostaną automatycznie wstawione do poleceń w kolejnych zadaniach — każda grupa zobaczy polecenia ze swoimi adresami. Przycisk **Sprawdź** weryfikuje maski i bramy komputerów; adresy łącza 172.16.1.0/30 grupy ustalają między sobą.
+Uzupełnij puste pola przed rozpoczęciem konfiguracji. Wpisane wartości zostaną automatycznie wstawione do poleceń w kolejnych zadaniach, każda osoba z pary zobaczy polecenia ze swoimi adresami. Przycisk **Sprawdź** weryfikuje maski i bramy komputerów; adresy łącza 172.16.1.0/30 para ustala między sobą.
 </div>
 
 <EditableTable
@@ -110,41 +111,41 @@ allowRemoveRows={false}
 
 <StepByStep>
 <Step title="Podłączenie - I">
-Kabel konsolowy (niebieski) podłączyć do gniazda **LPD/Y** w miejsce białego patchcorda (Rysunek 8).
+Kabel konsolowy (niebieski) podłączyć do gniazda **LPD/Y** w miejsce białego patchcorda (Rysunek 2).
 
 <div className="text-center">
-![Rys8](/img/2/podlaczenie1.png)
-Rys. 8 Podłączenie kabla konsolowego do gniazda 
+![Rys2](/img/2/podlaczenie1.png)
+Rys. 2 Podłączenie kabla konsolowego do gniazda
 </div>
 </Step>
 
 <Step title="Podłączenie - II">
-Drugą część kabla konsolowego podłącz do portu **USB 3.0** na komputerze tak jak na Rysunku 9.
+Drugą część kabla konsolowego podłącz do portu **USB 3.0** na komputerze tak jak na Rysunku 3.
 
 <div className="text-center">
-![Rys9](/img/2/podlaczenie2.png)
-Rys. 9 Podłączenie kabla konsolowego do portu USB 3.0
+![Rys3](/img/2/podlaczenie2.png)
+Rys. 3 Podłączenie kabla konsolowego do portu USB 3.0
 </div>
 </Step>
 
 <Step title="Podłączenie - III">
-Przy szafie RACK trzeba połączyć gniazdo scienne, gdzie opisy są zgodne z tymi przy komputerach jako **LPD/Y** na patchpanelu. Drugą końcówke podłączamy do Routera w port z **Niebieski Paskiem** (Rysunek 10).
+Przy szafie RACK trzeba połączyć gniazdo scienne, gdzie opisy są zgodne z tymi przy komputerach jako **LPD/Y** na patchpanelu. Drugą końcówke podłączamy do Routera w port z **Niebieski Paskiem** (Rysunek 4).
 
 <div className="text-center">
-![Rys10](/img/2/podlaczenie3.png)
-Rys. 10 Podłączenie gniazda z portem konsolowym switcha
+![Rys4](/img/2/podlaczenie3.png)
+Rys. 4 Podłączenie gniazda z portem konsolowym switcha
 </div>
 </Step>
 
 <Step title="Wgranie konfiguracji urządzenia">
 1. Sprawdź w **Menedżerze urządzeń** (Windows: Start → wpisz "Menedżer urządzeń" → rozwiń "Porty (COM i LPT)") numer przydzielonego portu, np. `COM7`.
 2. Uruchom **PuTTY** wybierz **Connection type**: **Serial**, w polu **Serial line** wp
-isz port z **Menedżerze urządzeń** , w polu **Speed** — `9600`. (Rysunek 11):
+isz port z **Menedżerze urządzeń** , w polu **Speed** - `9600`. (Rysunek 5):
 
 <div className="text-center">
-![Rys11](/img/temp/putty_session.png)
+![Rys5](/img/temp/putty_session.png)
 
-Rys. 11 Konfiguracja połączenia szeregowego [^putty]
+Rys. 5 Konfiguracja połączenia szeregowego [^putty]
 
 </div>
 </Step>
@@ -154,9 +155,9 @@ Rys. 11 Konfiguracja połączenia szeregowego [^putty]
 2. Aby zaobserwaować komunikacje kilknij **Enter**.
 
 <div className="text-center">
-![Rys11](/img/2/putty.png)
+![Rys6](/img/2/putty.png)
 
-Rys. 11 Konfiguracja połączenia szeregowego 2[^putty]
+Rys. 6 Konfiguracja połączenia szeregowego 2 [^putty]
 
 </div>
 </Step>
@@ -169,8 +170,8 @@ Rys. 11 Konfiguracja połączenia szeregowego 2[^putty]
    enable
    configure terminal
    ```
-2. Zaznacz wszystko i skopiuj (**Ctrl + C**).
-3. Kliknij **prawym przyciskiem myszy** w oknie PuTTY — skopiowany tekst zostanie wklejony do routera. Poczekaj, aż router skończy wyświetlać odpowiedzi.
+2. Zaznacz wszystko i skopiuj (**Ctrl + C**) z przypisanego do ciebie urządzenia (R1 lub R2).
+3. Kliknij **prawym przyciskiem myszy** w oknie PuTTY. Skopiowany tekst zostanie wklejony do routera i poczekaj, aż router skończy wyświetlać odpowiedzi.
 
 :::warning WAŻNE
 Jeśli router zapyta **Do you really want to replace them? [yes/no]:**, wpisz **yes**.
@@ -179,7 +180,7 @@ Jeśli router zapyta **Do you really want to replace them? [yes/no]:**, wpisz **
 ### Zadanie 3. Konfiguracja adresu IP komputera
 
 <div className="justify">
-Bez adresu IP z sieci routera komputer nie nawiąże z nim połączenia przez sieć. Odłącz kabel konsolowy i podłącz komputer kablem Ethernet do portu G0/0 routera.
+Bez adresu IP z sieci routera komputer nie nawiąże z nim połączenia przez sieć. Odłącz kabel konsolowy i podłącz komputer kablem Ethernet (biały) do portu G0/0 routera.
 </div>
 
 1. Aby zmienić adres IP należy wejść w **Panel sterowania** -> **Sieć i Internet** -> **Centrum sieci i udostępniania** -> **Zmień ustawienia karty sieciowej** lub naciśnij **Win + R**, wpisz `ncpa.cpl` i zatwierdź.
@@ -206,47 +207,47 @@ Następnie wykonaj test czy wprowadzono zmiany oraz sprawdz czy twoj komputer wi
 ### Zadanie 4. Połączenie z routerem przez SSH
 
 1. Uruchom **PuTTY**, wybierz **Connection type**: **SSH**.
-2. W polu **Host Name** wpisz adres swojego routera (grupa A: `192.168.1.1`, grupa B: `192.168.2.1`), **Port**: `22`, kliknij **Open**.
-3. Przy pierwszym połączeniu PuTTY zapyta o klucz routera — wybierz **Accept**.
+2. W polu **Host Name** wpisz adres swojego routera (sieć A: `192.168.1.1`, sieć B: `192.168.2.1`), **Port**: `22`, kliknij **Open**.
+3. Przy pierwszym połączeniu PuTTY zapyta o klucz routera -> wybierz **Accept**.
 4. Zaloguj się: `login as: uczen`, następnie podaj hasło `Cisco123`.
 
 ### Zadanie 5. Konfiguracja łącza między routerami
 
 Przez połączenie SSH skonfiguruj interfejs G0/1 adresem z Tabeli 1, a następnie sprawdź stan interfejsu i połączenie z drugim routerem.
 
-**Sieć A — R1:**
+**Sieć A - R1:**
 
 <CodeBlock lines={[
 'R1# configure terminal',
 'R1(config)# interface GigabitEthernet0/1',
 <>R1(config)# ip address <SharedValue shared="rs_r1_g01_ip" fallback="adres R1 G0/1" /> 255.255.255.252</>,
 'R1(config-if)# no shutdown',
-'R1(config-if)> end',
+'R1(config-if)# end',
 'R1# show ip interface brief',
 <>R1# ping <SharedValue shared="rs_r2_g01_ip" fallback="adres R2 G0/1" /></>,
 ]} />
 
-**Sieć B — R2:**
+**Sieć B - R2:**
 
 <CodeBlock lines={[
 'R1# configure terminal',
 'R1(config)# interface GigabitEthernet0/1',
 <>R1(config)# ip address <SharedValue shared="rs_r2_g01_ip" fallback="adres R2 G0/1" /> 255.255.255.252</>,
 'R1(config-if)# no shutdown',
-'R1(config-if)> end',
+'R1(config-if)# end',
 'R1# show ip interface brief',
 <>R1# ping <SharedValue shared="rs_r1_g01_ip" fallback="adres R1 G0/1" /></>,
 ]} />
 
 <div className="justify">
-Interfejs G0/1 przejdzie w stan **up/up** dopiero wtedy, gdy druga grupa włączy swój interfejs. Jeśli ping nie działa, sprawdź, czy oba routery mają adresy z tej samej sieci /30.
+Interfejs G0/1 przejdzie w stan **up/up** dopiero wtedy, gdy druga osoba z pary włączy swój interfejs. Jeśli ping nie działa, sprawdź, czy oba routery mają adresy z tej samej sieci /30.
 </div>
 
 ### Zadanie 6. Konfiguracja trasy domyślnej
 
 Dodaj trasę domyślną wskazującą na sąsiedni router i wyświetl tablicę routingu.
 
-**Sieć A — R1:**
+**Sieć A - R1:**
 
 <CodeBlock lines={[
 'R1# configure terminal',
@@ -255,7 +256,7 @@ Dodaj trasę domyślną wskazującą na sąsiedni router i wyświetl tablicę ro
 'R1# show ip route',
 ]} />
 
-**Sieć B — R2:**
+**Sieć B - R2:**
 
 <CodeBlock lines={[
 'R1# configure terminal',
@@ -298,6 +299,71 @@ allowAddRows={false}
 allowRemoveRows={false}
 />
 
+### Zadanie DODATKOWE
+
+<div className="justify">
+Trasa domyślna kieruje do sąsiedniego routera **każdy** pakiet, dla którego router nie zna dokładniejszej trasy. Zamiast niej można wpisać **trasy statyczne do konkretnych sieci** - router przekazuje wtedy dalej tylko ruch do sieci wskazanych przez administratora, a pakiety do wszystkich pozostałych adresów odrzuca i odsyła nadawcy komunikat ICMP *Destination Unreachable* [^rfc1812]. Każda zdalna sieć wymaga osobnego wpisu w postaci:
+</div>
+
+```
+ip route sieć_docelowa maska następny_skok
+```
+
+#### Zastąpienie trasy domyślnej trasą do sieci
+
+Usuń trasę domyślną z routera.
+
+**Sieć A - R1:**
+
+<CodeBlock lines={[
+'R1# configure terminal',
+<>R1(config)# no ip route 0.0.0.0 0.0.0.0 <SharedValue shared="rs_r2_g01_ip" fallback="adres R2 G0/1" /></>,
+'R1(config)# end',
+'R1# show ip route',
+]} />
+
+**Sieć B - R2:**
+
+<CodeBlock lines={[
+'R2# configure terminal',
+<>R2(config)# no ip route 0.0.0.0 0.0.0.0 <SharedValue shared="rs_r1_g01_ip" fallback="adres R1 G0/1" /></>,
+'R2(config)# end',
+'R2# show ip route',
+]} />
+
+Sprawdź z PC1, czy `ping` do kolegi z pary nadal działa.
+
+Dodaj trasę do sieci zdalnej i sprawdź tablicę routingu.
+
+**Sieć A - R1:**
+
+<CodeBlock lines={[
+'R1# configure terminal',
+<>R1(config)# ip route <SharedValue shared="rs_r1_rt_siec" fallback="sieć docelowa" /> <SharedValue shared="rs_r1_rt_maska" fallback="maska" /> <SharedValue shared="rs_r1_rt_nh" fallback="następny skok" /></>,
+'R1(config)# end',
+'R1# show ip route',
+]} />
+
+**Sieć B - R2:**
+
+<CodeBlock lines={[
+'R2# configure terminal',
+<>R2(config)# ip route <SharedValue shared="rs_r2_rt_siec" fallback="sieć docelowa" /> <SharedValue shared="rs_r2_rt_maska" fallback="maska" /> <SharedValue shared="rs_r2_rt_nh" fallback="następny skok" /></>,
+'R2(config)# end',
+'R2# show ip route',
+]} />
+
+Z komputera PC1 ponownie wykonaj testy.
+
+```
+ping 192.168.2.10
+tracert 192.168.2.10
+```
+
+<ScreenshotPaste label="Zrzut ekranu: polecania ping z testów" />
+
+ZGŁOŚ SIĘ PO NAGRODĘ!
+
 :::danger Uwaga
 Pracując przez SSH, nie wyłączaj interfejsu **G0/0** i nie zmieniaj jego adresu — to przez niego jesteś połączony z routerem. Utracisz połączenie SSH i odzyskasz dostęp tylko przez kabel konsolowy.
 :::
@@ -319,3 +385,5 @@ Pracując przez SSH, nie wyłączaj interfejsu **G0/0** i nie zmieniaj jego adre
 [^rfc4251]: T. Ylonen, C. Lonvick (red.), [RFC 4251](https://www.rfc-editor.org/rfc/rfc4251), The Secure Shell (SSH) Protocol Architecture, Internet Engineering Task Force, 2006.
 
 [^claude]: Grafika wygenerowana przy pomocy – [Claude](https://claude.ai) (Anthropic).
+
+[^putty]: [PuTTY](https://the.earth.li/~sgtatham/putty/0.85/htmldoc/).
