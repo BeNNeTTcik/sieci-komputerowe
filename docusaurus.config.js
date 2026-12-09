@@ -72,15 +72,6 @@ const config = {
     [
       '@docusaurus/plugin-content-docs',
       {
-        id: 'network-simulator',
-        path: 'network-simulator',
-        routeBasePath: 'network-simulator',
-        sidebarPath: './sidebars-network-simulator.js',
-      },
-    ],
-    [
-      '@docusaurus/plugin-content-docs',
-      {
         id: 'temp',
         path: 'docs-temp',
         routeBasePath: 'docs-temp',
@@ -99,7 +90,6 @@ const config = {
           { type: 'docSidebar', docsPluginId: 'administrowanie-sieciami', sidebarId: 'administrowanie-sieciamiSidebar', label: 'Administrowanie sieciami', position: 'left' },
           { type: 'docSidebar', docsPluginId: 'bezpieczenstwo-sieci', sidebarId: 'bezpieczenstwo-sieciSidebar', label: 'Testowanie bezpieczeństwa sieci TCP/IP', position: 'left' },
           { type: 'docSidebar', docsPluginId: 'sys-win-linux', sidebarId: 'sys-win-linuxSidebar', label: 'Utwardzanie systemu Windows i Linux', position: 'left' },
-          { type: 'docSidebar', docsPluginId: 'network-simulator', sidebarId: 'network-simulatorSidebar', label: 'Symulator sieciowy', position: 'left' },
           { type: 'docSidebar', docsPluginId: 'temp', sidebarId: 'tempSidebar', label: 'Zadania tymczasowe', position: 'left' },
         ],
       },
@@ -118,12 +108,6 @@ const config = {
       items: [
         { label: 'Testowanie bezpieczeństwa sieci TCP/IP', to: '/bezpieczenstwo-sieci/intro' },
         { label: 'Utwardzanie systemu Windows i Linux', to: '/utwardzanie-systemu-windows-i-linux/intro' },
-      ],
-    },
-    {
-      title: 'Narzędzia',
-      items: [
-        { label: 'Symulator sieciowy', to: '/network-simulator/intro' },
       ],
     },
   ],
