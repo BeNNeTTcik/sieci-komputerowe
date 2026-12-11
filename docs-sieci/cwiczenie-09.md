@@ -29,10 +29,10 @@ _Część II — Zajęcia praktyczne_
 />
 
 <ProjectSaveLoad
-  title="Zapisz / wczytaj postęp projektu"
-  fileNamePrefix="cwiczenie-9"
-  storageKeys={['cwiczenie-9','rip-grupy-segment', 'rip-checklist-loopback', 'rip', 'rip-ping-testy-2', 'rip-ping-testy-1']}
-  sharedPrefix="cw9_"
+title="Zapisz / wczytaj postęp projektu"
+fileNamePrefix="cwiczenie-9"
+storageKeys={['cwiczenie-9','rip-grupy-segment', 'rip-checklist-loopback', 'rip', 'rip-ping-testy-2', 'rip-ping-testy-1']}
+sharedPrefix="cw9\_"
 />
 
 ## I. Wprowadzenie
@@ -45,6 +45,7 @@ _Część II — Zajęcia praktyczne_
 RIP działa na zasadzie "plotki", czyli co 30 sekund każdy router wysyła sąsiadom całą swoją tablicę routingu (a nie tylko zmiany), a ci sąsiedzi bezkrytycznie dodają 1 do otrzymanej metryki i ewentualnie aktualizują własną tablicę, jeśli otrzymana trasa jest tańsza niż dotychczasowa. Leżący u podstaw algorytm to zmodyfikowany **algorytm Bellmana-Forda** [^kurose][^RFC1058].
 
 Informacja zwrotna dla RIP zbiega się wolno (do 30 sekund między aktualizacjami, a pełna stabilizacja po awarii łącza może zająć kilka minut) i jest podatny na pętle routingu, jeśli informacja o awarii nie rozejdzie się wystarczająco szybko. Klasyczny problem "zliczania do nieskończoności" (counting to infinity), gdy dwa routery przez pewien czas wzajemnie "przebijają" swoją (już nieaktualną) metrykę do martwej sieci. RIP łagodzi ten problem mechanizmami split horizon (nie odsyłaj informacji o trasie w tę samą stronę, z której ją otrzymałeś) i poison reverse (rozgłoś tę trasę z powrotem, ale z metryką 16 = nieskończoność) [^kurose][^RFC1058].
+
 </div>
 
 ## II. Zadania do wykonania
@@ -88,7 +89,11 @@ Zaadresuj interfejsy routerów zgodnie z topologią powyżej.
 <CodeBlock lines={[
 'Router(config)# hostname R1-X',
 <>R1-X(config)# interface GigabitEthernet0/0/0</>,
-<>R1-X(config-if)# ip address <SharedValue shared="k1-r1_ip" fallback="adres R1" /> <SharedValue shared="k1-r1_mask" fallback="maska R1" /></>,
+<>R1-X(config-if)# ip address <SharedValue shared="k1-r1_ip" fallback="adres R1 (do K1)" /> <SharedValue shared="k1-r1_mask" fallback="maska" /></>,
+'R1-X(config-if)# no shutdown',
+'R1-X(config-if)# exit',
+<>R1-X(config)# interface GigabitEthernet0/0/1</>,
+<>R1-X(config-if)# ip address <SharedValue shared="r1-r2_ip" fallback="adres R1 (do R2)" /> <SharedValue shared="r1-r2_mask" fallback="maska /30" /></>,
 'R1-X(config-if)# no shutdown',
 'R1-X(config-if)# exit',
 ]} />
@@ -299,7 +304,6 @@ Zweryfikuj całą topologię. Skorzystaj z poniższych komend:
 
 </Step>
 </StepByStep>
-
 
 :::danger Przywracanie domyślnej konfiguracji
 **ZAWSZE** po zakończonej pracy pozostaw stanowisko z domyślnymi ustawieniami.
