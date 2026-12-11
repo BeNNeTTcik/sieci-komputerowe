@@ -101,7 +101,11 @@ Zaadresuj interfejsy routerów zgodnie z topologią powyżej.
 <CodeBlock lines={[
 'Router(config)# hostname R1-X',
 <>R1-X(config)# interface GigabitEthernet0/0/0</>,
-<>R1-X(config-if)# ip address <SharedValue shared="k1-r1_ip" fallback="adres R1" /> <SharedValue shared="k1-r1_mask" fallback="maska R1" /></>,
+<>R1-X(config-if)# ip address <SharedValue shared="k1-r1_ip" fallback="adres R1 (do K1)" /> <SharedValue shared="k1-r1_mask" fallback="maska" /></>,
+'R1-X(config-if)# no shutdown',
+'R1-X(config-if)# exit',
+<>R1-X(config)# interface GigabitEthernet0/0/1</>,
+<>R1-X(config-if)# ip address <SharedValue shared="r1-r2_ip" fallback="adres R1 (do R2)" /> <SharedValue shared="r1-r2_mask" fallback="maska /30" /></>,
 'R1-X(config-if)# no shutdown',
 'R1-X(config-if)# exit',
 ]} />
