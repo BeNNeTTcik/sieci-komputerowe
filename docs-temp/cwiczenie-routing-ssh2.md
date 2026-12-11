@@ -132,8 +132,8 @@ Rys. 3 Podłączenie kabla konsolowego do portu USB 3.0
 Przy szafie RACK trzeba połączyć gniazdo scienne, gdzie opisy są zgodne z tymi przy komputerach jako **LPD/Y** na patchpanelu. Drugą końcówke podłączamy do Routera w port z **Niebieski Paskiem** (Rysunek 4).
 
 <div className="text-center">
-![Rys4](/img/2/podlaczenie3.png)
-Rys. 4 Podłączenie gniazda z portem konsolowym switcha
+![Rys4](/img/temp/IMG20261211085232.jpg)
+Rys. 4 Podłączenie gniazda z portem konsolowym routera
 </div>
 </Step>
 
