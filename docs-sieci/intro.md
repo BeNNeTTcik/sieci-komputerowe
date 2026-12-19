@@ -40,6 +40,10 @@ Szablony plików konfiguracyjnych urządzeń:
 - Router [R2](/files/R2.txt).
 - Switch [SW](/files/SW.txt).
 
+Szablony plików konfiguracyjnych usług:
+- Router i Switch - [SSH](/files/ssh_cfg.txt).
+- Router i Switch - [Telnet](/files/telnet_cfg.txt).
+
 :::warning **Wykorzystanie plików konfiguracyjnych wymaga edycji pliku**
 Należy zwrócić uwagę na adresacje IP, a dokładnie 3 oktet gdzie wartość oznacza numer pary studentów. 
 :::
