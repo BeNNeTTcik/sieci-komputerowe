@@ -1,0 +1,5 @@
+line vty 0 15
+password Telnet123
+login
+transport input telnet
+exit
